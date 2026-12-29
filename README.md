@@ -1,78 +1,25 @@
-# mobod_hw_3
+# MIPT GNN 2026
 
-[![Powered by Kedro](https://img.shields.io/badge/powered_by-kedro-ffc900?logo=kedro)](https://kedro.org)
+Graph-based classification for the MIPT GNN 2026 competition. The final solution blends three two-hop graph Transformers with CatBoost, using separate weights for each label type.
 
-## Overview
+- [Final solution notebook](notebooks/gnn_transformer_ensemble.ipynb) — training, evaluation, and submission export.
+- [Baseline notebook](notebooks/gnn_mt_baseline_2026.ipynb) — the original reference implementation.
 
-This is your new Kedro project, which was generated using `kedro 1.4.0`.
+## Result
 
-Take a look at the [Kedro documentation](https://docs.kedro.org) to get started.
+The final ensemble scored **0.767624 pooled out-of-fold ROC-AUC** in five-fold cross-validation grouped by node. The final notebook includes per-label scores and the earlier single-split results.
 
-## Rules and guidelines
+## Run locally
 
-In order to get the best out of the template:
+Download the competition archive with `kaggle competitions download -c mipt-gnn-2026` using a Kaggle account with competition access. Extract it into `data/01_raw/mipt-gnn-2026/`. This directory should contain `df_nodes.parquet`, `df_edges.parquet`, `train.csv`, `test.csv`, and `sample_submission.csv`.
 
-* Don't remove any lines from the `.gitignore` file we provide
-* Make sure your results can be reproduced by following a data engineering convention
-* Don't commit data to your repository
-* Don't commit any credentials or your local configuration to your repository. Keep all your credentials and local configuration in `conf/local/`
+From the repository root, start JupyterLab.
 
-## How to install dependencies
-
-Project dependencies and the official PyTorch CPU index are configured in
-`pyproject.toml`. To sync the local environment, run:
-
-```bash
+```sh
 uv sync
+uv run jupyter lab
 ```
 
-## How to run your Kedro pipeline
+Open the final solution notebook and run all cells. Allow about 3–5 hours for a fresh CPU run. The notebook writes predictions to `data/07_model_output/submission_gnn.csv`.
 
-You can run your Kedro project with:
-
-```
-uv run kedro run
-```
-
-## How to test your Kedro project
-
-Have a look at the file `tests/test_run.py` for instructions on how to write your tests. You can run your tests as follows:
-
-```
-uv run --extra dev pytest
-```
-
-You can configure the coverage threshold in your project's `pyproject.toml` file under the `[tool.coverage.report]` section.
-
-
-## How to work with Kedro and notebooks
-
-Kedro's notebook and IPython commands make `context`, `session`, `catalog` and
-`pipelines` available in the interactive session.
-
-### Jupyter
-
-```bash
-uv run kedro jupyter notebook
-```
-
-### JupyterLab
-
-```bash
-uv run kedro jupyter lab
-```
-
-### IPython
-
-```bash
-uv run kedro ipython
-```
-
-### How to ignore notebook output cells in `git`
-To automatically strip out all output cell contents before committing to `git`, you can use tools like [`nbstripout`](https://github.com/kynan/nbstripout). For example, you can add a hook in `.git/config` with `nbstripout --install`. This will run `nbstripout` before anything is committed to `git`.
-
-> *Note:* Your output cells will be retained locally.
-
-## Package your Kedro project
-
-[Further information about building project documentation and packaging your project](https://docs.kedro.org/en/stable/deploy/package_a_project/#package-an-entire-kedro-project)
+Run the tests with `uv run --extra dev pytest`.
