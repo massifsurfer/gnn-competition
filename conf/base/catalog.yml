@@ -1,0 +1,22 @@
+# Extract mipt-gnn-2026.zip into data/01_raw/mipt-gnn-2026/.
+df_nodes:
+  type: polars.LazyPolarsDataset
+  filepath: data/01_raw/mipt-gnn-2026/df_nodes.parquet
+  file_format: parquet
+
+df_edges:
+  type: polars.LazyPolarsDataset
+  filepath: data/01_raw/mipt-gnn-2026/df_edges.parquet
+  file_format: parquet
+
+train:
+  type: polars.CSVDataset
+  filepath: data/01_raw/mipt-gnn-2026/train.csv
+
+test:
+  type: polars.CSVDataset
+  filepath: data/01_raw/mipt-gnn-2026/test.csv
+
+sample_submission:
+  type: polars.CSVDataset
+  filepath: data/01_raw/mipt-gnn-2026/sample_submission.csv
